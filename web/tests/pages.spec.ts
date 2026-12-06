@@ -108,6 +108,38 @@ test("mailbag without a pick is the letters alone", async ({ page }) => {
   await expect(page.locator(".featured-letter")).toHaveCount(0);
 });
 
+test("on a phone the Write button is on the first screen, right under the title; at a desk it stays under the lede", async ({ page }) => {
+  const tops = async () => {
+    const [night, title, button, lede] = await Promise.all(
+      [".night", ".envelope h1", ".envelope-actions .button", ".envelope .lede"].map((selector) => page.locator(selector).boundingBox()),
+    );
+    return { title: title!, button: button!, lede: lede!, fromTop: button!.y + button!.height - night!.y };
+  };
+  // Four sponsors is the tallest envelope a phone gets: their row of stamps and its line come first.
+  await open(page, "#/mailbag", PHONE, { sponsors: FOUR_SPONSORS });
+  await expect(page.getByRole("link", { name: "Write a letter to Santa" })).toBeVisible();
+  await settled(page);
+  const phone = await tops();
+  // Under the title, above the address and the lede, and within a phone's first screen of the mailbag
+  // (it was 770 pixels and more down, under all of them).
+  expect(phone.button.y).toBeGreaterThan(phone.title.y);
+  expect(phone.button.y).toBeLessThan(phone.lede.y);
+  expect(phone.fromTop).toBeLessThan(560);
+  // The title takes one line there.
+  expect(phone.title.height).toBeLessThan(48);
+  expect(await scrollsSideways(page)).toBe(false);
+
+  await page.goto("about:blank");
+  await open(page, "#/mailbag", DESK, { sponsors: FOUR_SPONSORS });
+  await expect(page.getByRole("link", { name: "Write a letter to Santa" })).toBeVisible();
+  await settled(page);
+  const desk = await tops();
+  expect(desk.button.y).toBeGreaterThan(desk.lede.y + desk.lede.height - 1);
+  // And the line about the prizes still follows the button.
+  const prizes = (await page.locator(".envelope-prizes").boundingBox())!;
+  expect(prizes.y).toBeGreaterThan(desk.button.y + desk.button.height - 1);
+});
+
 test("a letter opens over the page: the child's whole page, and the words written out as a reader watches", async ({ page }) => {
   // It watches a letter being written, which takes its own few seconds: give a busy machine room.
   test.setTimeout(60_000);
