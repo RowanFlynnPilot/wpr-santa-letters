@@ -735,6 +735,35 @@ test("two, three and four stamps fit the narrowest phone", async ({ page }) => {
   }
 });
 
+// WPR's homepage keeps the strip's frame 340 pixels tall at a computer's widths, whatever its width.
+for (const width of [1200, 990, 810, 720, 690, 660, 560]) {
+  test(`the front-page strip in a 340-pixel frame, ${width} wide: its two buttons share a row and the letters have room`, async ({ page }) => {
+    await open(page, "#/embed", { width, height: 340 }, { sponsors: LOGO_SPONSORS });
+    const write = page.getByRole("link", { name: "Write a letter to Santa" });
+    const read = page.getByRole("link", { name: "Read the letters" });
+    await expect(page.locator(".strip-letters li:visible").first()).toBeVisible();
+    await settled(page);
+    const [first, second, head, letters] = await Promise.all([write, read, page.locator(".strip-head"), page.locator(".strip-letters")].map((part) => part.boundingBox()));
+    // Side by side, not one under the other (they were 7 pixels too wide for the head, together).
+    expect(Math.abs(first!.y - second!.y)).toBeLessThan(4);
+    expect(second!.x).toBeGreaterThan(first!.x + first!.width);
+    // Still a thumb's height each.
+    expect(first!.height).toBeGreaterThanOrEqual(44);
+    if (width >= 680) {
+      // Words on the left, letters beside them at the frame's full height (from 680px; it was 760, and
+      // in between the letters were left 42 pixels under a stacked head).
+      expect(letters!.x).toBeGreaterThan(head!.x + head!.width);
+      expect(letters!.height).toBeGreaterThan(250);
+    } else {
+      // Stacked: the stamps are one row, so the head leaves the letters room to show their first lines.
+      expect(letters!.y).toBeGreaterThan(head!.y + head!.height - 1);
+      expect(letters!.height).toBeGreaterThan(64);
+    }
+    expect(await scrollsSideways(page)).toBe(false);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+  });
+}
+
 for (const [name, size] of [["wide", { width: 1100, height: 340 }], ["phone", { width: 375, height: 620 }]] as const) {
   test(`four presenting sponsors on the front-page strip, ${name}`, async ({ page }) => {
     await open(page, "#/embed", size, { sponsors: FOUR_SPONSORS });

@@ -2995,12 +2995,31 @@ body:has(main.strip) {
   }
 }
 
-/* Wide: the words on the left, the letters across the rest. */
-@media (min-width: 760px) {
+/* Wide: the words on the left, the letters across the rest. From 680px (it was 760): in between, the
+   strip was stacked in a frame WPR's homepage keeps 340 pixels tall, and the head took all but 42 of
+   them, leaving the letters as slivers (Shereen's computer, Dec. 6). At 680 there is room for the head
+   and one letter beside it. */
+@media (min-width: 680px) {
   .strip {
     grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr);
     gap: 1.5rem;
+  }
+}
+
+/* The strip's two buttons sit side by side in its head. At the page's own padding they came to 391
+   pixels in a column of 384, so the second dropped under the first and the head ran to the foot of the
+   frame. A little less at the sides, and they share a row. Their height, a thumb's, is unchanged. */
+.strip .button {
+  padding-inline: 1rem;
+}
+
+/* Between a phone and a strip wide enough to go side by side, the head runs the frame's whole width, so
+   the stamps beside the title are one row and not a block of two and two: half the height, which is what
+   the letters under it need in a frame that isn't tall. */
+@media (min-width: 30.0625rem) and (max-width: 679.98px) {
+  .strip .stamps ul {
+    grid-template-columns: repeat(var(--count, 4), var(--stamp));
   }
 }
 
