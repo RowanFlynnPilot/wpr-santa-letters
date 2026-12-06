@@ -1133,11 +1133,21 @@ img {
   }
 }
 
-/* The narrowest phones: four in a row would leave no room for a name, so they sit two and two. */
+/* The narrowest phones. On the thank-you page four stamps sit two and two, at full size. On the mailbag's
+   envelope they stay in their one row, each about 60 pixels wide (Dec. 6): two and two at full size stood
+   265 pixels tall there and pushed Write a letter to Santa off a narrow phone's first screen, and the row
+   is 130. A logo reads at that size; a name set in type is small, which is the price. */
 @media (max-width: 339px) {
-  .envelope > .stamps[data-count="4"] ul,
   .sent > .stamps[data-count="4"] ul {
     grid-template-columns: repeat(2, minmax(0, 5rem));
+  }
+
+  .envelope > .stamps ul {
+    gap: 0.5rem 0.3rem;
+  }
+
+  .envelope > .stamps li .stamp-face {
+    padding: 0.35rem;
   }
 }
 
