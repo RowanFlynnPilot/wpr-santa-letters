@@ -129,6 +129,18 @@ test("on a phone the Write button is on the first screen, right under the title;
   expect(phone.title.height).toBeLessThan(48);
   expect(await scrollsSideways(page)).toBe(false);
 
+  // On the narrowest phones too (324px is the frame WPR's page gives a 360px phone): the four stamps stay
+  // in their one row, smaller, where two rows at full size had pushed the button 130 pixels further down.
+  await page.goto("about:blank");
+  await open(page, "#/mailbag", { width: 324, height: 700 }, { sponsors: FOUR_SPONSORS });
+  await expect(page.getByRole("link", { name: "Write a letter to Santa" })).toBeVisible();
+  await settled(page);
+  const rows = await page.locator(".envelope .stamps li").evaluateAll((stamps) => new Set(stamps.map((s) => Math.round(s.getBoundingClientRect().top / 10))).size);
+  expect(rows).toBe(1);
+  await expectStampsWhole(page, FOUR_SPONSORS);
+  expect((await tops()).fromTop).toBeLessThan(500);
+  expect(await scrollsSideways(page)).toBe(false);
+
   await page.goto("about:blank");
   await open(page, "#/mailbag", DESK, { sponsors: FOUR_SPONSORS });
   await expect(page.getByRole("link", { name: "Write a letter to Santa" })).toBeVisible();
