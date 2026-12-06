@@ -732,6 +732,28 @@ img {
   gap: 0.75rem 1.25rem;
 }
 
+/* In the page the button comes right after the title, which is where a phone shows it (Mailbag.tsx). On
+   a wide screen, where the envelope is a grid with room, it sits where it always did: under the lede (and
+   delivery day's stamp), with the line about the prizes after it. */
+/* And on a phone the title is set to fit on one line (it took two, at half again the size), which with
+   the button's move puts Write a letter to Santa on a phone's first screen. Text set very large still
+   wraps and hyphenates, as above. */
+@media (max-width: 640px) {
+  .envelope h1 {
+    font-size: clamp(1.75rem, 9.2vw, 3.25rem);
+  }
+}
+
+@media (min-width: 641px) {
+  .envelope-actions {
+    order: 1;
+  }
+
+  .envelope-prizes {
+    order: 2;
+  }
+}
+
 .count {
   color: var(--teal-deep);
   font-weight: 700;

@@ -85,17 +85,10 @@ export function Mailbag() {
             Par avion · Air mail
           </p>
           <h1>Letters to Santa</h1>
-          <p className="address">
-            <span>To Santa Claus, at the North Pole</span>
-            <span>From the kids of the Wausau area</span>
-          </p>
-          <p className="lede">{lede(season)}</p>
-          {season.phase === "delivered" && !DEMO && (
-            // A rubber stamp across the envelope, saying what the line above it says: decoration.
-            <p className="envelope-delivered" aria-hidden="true">
-              Delivered · {apDate(season.delivered_at)} · North Pole
-            </p>
-          )}
+          {/* Right after the title in the page, so on a phone, where the envelope is one column, the Write
+              button is on the first screen (it was 770 pixels and more down a phone's frame, under the
+              address and the whole of the lede; most parents arrive on a phone, to do this one thing). On
+              a wide screen the envelope is a grid and sets it back under the lede (styles.css). */}
           {(open || letters.length > 0) && (
             <div className="envelope-actions">
               {open && (
@@ -109,6 +102,17 @@ export function Mailbag() {
                 </p>
               )}
             </div>
+          )}
+          <p className="address">
+            <span>To Santa Claus, at the North Pole</span>
+            <span>From the kids of the Wausau area</span>
+          </p>
+          <p className="lede">{lede(season)}</p>
+          {season.phase === "delivered" && !DEMO && (
+            // A rubber stamp across the envelope, saying what the line above it says: decoration.
+            <p className="envelope-delivered" aria-hidden="true">
+              Delivered · {apDate(season.delivered_at)} · North Pole
+            </p>
           )}
           {prizes.length > 0 && season.phase !== "delivered" && (
             // The prizes are listed at the foot, a long way down: say so up here, with a way there.
