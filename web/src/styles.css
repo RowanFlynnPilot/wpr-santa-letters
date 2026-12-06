@@ -1037,6 +1037,28 @@ img {
   padding: 0.4rem;
 }
 
+/* On a phone the block of stamps beside the title left the words a column half the strip wide: the title
+   broke in two and the line ran to six, with the buttons jammed under it (Shereen, Dec. 6). There the
+   stamps are a row of their own across the top, as on the mailbag's envelope, and the words have the
+   strip's whole width. */
+@media (max-width: 30rem) {
+  .strip-head > .stamps {
+    --stamp: 3.25rem;
+    float: none;
+    justify-items: start;
+    margin: 0 0 0.6rem;
+  }
+
+  .strip .stamps ul {
+    grid-template-columns: repeat(var(--count, 4), var(--stamp));
+    justify-content: start;
+  }
+
+  .strip .stamps .stamp-caption {
+    text-align: left;
+  }
+}
+
 .strip .stamp-names {
   position: absolute;
   width: 1px;
