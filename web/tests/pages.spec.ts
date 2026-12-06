@@ -697,6 +697,17 @@ for (const [name, size] of [["wide", { width: 1100, height: 340 }], ["phone", { 
     await settled(page);
     await expectStampsWhole(page, FOUR_SPONSORS);
     expect(await scrollsSideways(page)).toBe(false);
+    if (name === "phone") {
+      // On a phone the stamps are a row of their own, so the words have the strip's whole width: the title
+      // on one line, and the button under words that aren't squeezed into half a column beside the stamps.
+      const tops = await page.locator(".strip .stamps li").evaluateAll((stamps) => stamps.map((s) => Math.round(s.getBoundingClientRect().top / 8)));
+      expect(new Set(tops).size).toBe(1);
+      const [stamps, title, line, head] = await Promise.all([".strip .stamps", ".strip-title", ".strip-line", ".strip-head"].map((sel) => page.locator(sel).boundingBox()));
+      expect(title!.y).toBeGreaterThanOrEqual(stamps!.y + stamps!.height - 1);
+      expect(title!.height).toBeLessThan(40);
+      expect(line!.width).toBeGreaterThan(head!.width * 0.9);
+      await expect(page.getByRole("link", { name: "Write a letter to Santa" })).toBeVisible();
+    }
     await expectAccessible(page);
     await shot(page, `strip-four-${name}.png`);
   });
