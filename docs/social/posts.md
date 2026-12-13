@@ -26,6 +26,17 @@ Pictures: `2-one-week-left-feed.png`, `2-one-week-left-story.png`.
 
 Picture description (alt text): An airmail envelope on a snowy night reads “One week left to write to Santa.” Letters close Dec. 18. Type it, email it or mail it. Presented by Jones & Jones, Maher Water, One Community Bank and PGA.
 
+## Last call for letters to Santa
+
+When: the last days before letters close.
+Pictures: `2b-last-call-feed.png`, `2b-last-call-story.png`.
+
+> Last call for letters to Santa! Santa’s mailbag closes Dec. 18. Parents and guardians, send your child’s letter in a few minutes: type it, or snap a photo of the one they wrote by hand. Every letter in the mailbag is entered in a prize drawing, and we deliver them all to the North Pole on Dec. 23. https://wausaupilotandreview.com/letters-to-santa/
+>
+> Letters to Santa is presented by Jones & Jones, Maher Water, One Community Bank and PGA.
+
+Picture description (alt text): An airmail envelope on a snowy night reads “Last call for letters to Santa.” The mailbag closes Dec. 18. Type it, or send a photo of the page. Presented by Jones & Jones, Maher Water, One Community Bank and PGA.
+
 ## Delivered to the North Pole
 
 When: Dec. 23, delivery day.
