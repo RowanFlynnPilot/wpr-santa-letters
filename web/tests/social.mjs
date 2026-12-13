@@ -39,7 +39,7 @@ const presentersSet = kit.presenting.length < 2
 // A date stays on one line: "Dec. 23", never "Dec." and then "23".
 const dates = (text) => escape(text).replace(/([A-Z][a-z]+\.?) (\d{1,2})/g, "$1&nbsp;$2");
 
-// The three moments. `lines` sit under the headline as the envelope's address does on the mailbag.
+// The moments. `lines` sit under the headline as the envelope's address does on the mailbag.
 const MOMENTS = [
   {
     file: "1-letters-open",
@@ -60,6 +60,19 @@ const MOMENTS = [
     post:
       `One week left to write to Santa. Letters close ${kit.closes}. Read the ones already in the mailbag, and send ` +
       "your child’s before the sleigh leaves.",
+  },
+  // The last days (added Dec. 13, 2026, with nine letters in and five days to go). It names the form's
+  // two ways only: a letter put in the mail this late may not arrive by the day letters close.
+  {
+    file: "2b-last-call",
+    when: "the last days before letters close",
+    headline: "Last call for letters to Santa",
+    size: 94,
+    lines: [`The mailbag closes ${kit.closes}.`, "Type it, or send a photo of the page."],
+    post:
+      `Last call for letters to Santa! Santa’s mailbag closes ${kit.closes}. Parents and guardians, send your child’s ` +
+      "letter in a few minutes: type it, or snap a photo of the one they wrote by hand. Every letter in the mailbag is " +
+      `entered in a prize drawing, and we deliver them all to the North Pole on ${kit.delivered}.`,
   },
   {
     file: "3-delivered",
